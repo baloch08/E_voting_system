@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting Results Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .dashboard-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #007bff;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #e9ecef;
+            color: #343a40;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .winning-row {
+            background-color: #d4edda; 
+            font-weight: bold;
+        }
+        
+        .tie-row {
+            background-color: #fff3cd; 
+            font-weight: bold;
+        }
+        
+        .loser-row {
+            background-color: #f8d7da; 
+            color: #721c24;
+        }
+        .logout-btn {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            float: right;
+            transition: background-color 0.3s;
+        }
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <a href="{{ url_for('admin_logout') }}" class="logout-btn">Logout</a>
+        <h1>E-Voting Results Dashboard</h1>
+
+        {% if results %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Candidate</th>
+                    <th>Total Votes</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for candidate in results %}
+                <tr class="{{ candidate.highlight_class }}">
+                    <td>{{ candidate.candidate_name }}</td>
+                    <td>{{ candidate.total_votes }}</td>
+                    <td>
+                        {% if candidate.status == 'WINNER' %}
+                            <span style="color: green; font-weight: bold;">WINNER</span>
+                        {% elif candidate.status == 'TIE' %}
+                            <span style="color: orange; font-weight: bold;">TIE</span>
+                        {% elif candidate.status == 'Loser' %}
+                            <span style="color: #721c24; font-weight: bold;">Loser</span>
+                        {% else %}
+                            {{ candidate.status }} 
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>No voting results available or database connection error.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>

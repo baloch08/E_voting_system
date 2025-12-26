@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cast Your Vote</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .voting-container {
+            background: white;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            color: #343a40;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .candidate-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .candidate-option:last-child {
+            border-bottom: none;
+        }
+        .candidate-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #495057;
+        }
+        .vote-btn {
+            background-color: #28a745; /* Green */
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .vote-btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="voting-container">
+        <h1>Select Your Candidate</h1>
+        
+        <form action="{{ url_for('cast_vote') }}" method="POST">
+            
+            <div class="candidate-option">
+                <span class="candidate-name">Imran Khan</span>
+                <button type="submit" name="candidate" value="Imran Khan" class="vote-btn">Cast Vote</button>
+            </div>
+
+            <div class="candidate-option">
+                <span class="candidate-name">Nawaz Sharif</span>
+                <button type="submit" name="candidate" value="Nawaz Sharif" class="vote-btn">Cast Vote</button>
+            </div>
+
+            <div class="candidate-option">
+                <span class="candidate-name">Asif Ali Zardari</span>
+                <button type="submit" name="candidate" value="Asif Ali Zardari" class="vote-btn">Cast Vote</button>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>

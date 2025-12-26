@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Voting System</title>
+
+    <style>
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+        }
+
+        
+        .hero-section {
+           
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://wallpapercave.com/wp/wp9678046.jpg');
+            
+            
+            height: 100vh; 
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
+            align-items: center; 
+            
+            padding: 40px 20px; 
+            box-sizing: border-box;
+        }
+
+        
+        .hero-section h1 {
+            color: white;
+            font-size: 3rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7); 
+            margin: 0;
+        }
+
+        
+        .start-btn {
+            background-color: #28a745; 
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px; 
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            text-decoration: none; 
+        }
+
+        .start-btn:hover {
+            background-color: #218838; 
+            transform: scale(1.05); 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-section">
+        
+        <h1>Welcome to E voting</h1>
+        <h1>Pakistan Zindabad</h1>
+
+        <a href="{{ url_for('login_page') }}" class="start-btn">Start Now</a>      
+        
+    </div>
+
+</body>
+</html>
